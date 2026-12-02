@@ -43,4 +43,6 @@ const intersectionSchema = new mongoose.Schema({
     timestamps: true
 })
 
+intersectionSchema.index({ createdAt: -1 })
+
 export default mongoose.model("Intersection", intersectionSchema)

@@ -33,4 +33,6 @@ const maintenanceSchema = new mongoose.Schema({
     timestamps: true
 })
 
+maintenanceSchema.index({ createdAt: -1 })
+
 export default mongoose.model("Maintenance", maintenanceSchema)

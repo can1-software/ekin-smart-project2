@@ -38,4 +38,17 @@ const deviceSchema = new mongoose.Schema({
     timestamps: true
 })
 
+deviceSchema.index({ createdAt: -1 })
+deviceSchema.index({
+    type: 1,
+    isActive: 1,
+    createdAt: -1
+})
+deviceSchema.index({
+    type: 1,
+    isActive: 1,
+    status: 1,
+    lastSeenAt: 1
+})
+
 export default mongoose.model("Device", deviceSchema)

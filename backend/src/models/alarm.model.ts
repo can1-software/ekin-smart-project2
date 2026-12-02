@@ -34,4 +34,11 @@ const alarmSchema = new mongoose.Schema({
     timestamps: true
 })
 
+alarmSchema.index({ createdAt: -1 })
+alarmSchema.index({
+    deviceId: 1,
+    type: 1,
+    status: 1
+})
+
 export default mongoose.model("Alarm", alarmSchema)
