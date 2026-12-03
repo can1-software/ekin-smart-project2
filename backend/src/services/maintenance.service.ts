@@ -1,11 +1,29 @@
 import Maintenance from "@/models/maintenance.model.js"
 import Device from "@/models/device.model.js"
 
-export const getMaintenances = async () => {
-    return Maintenance.find()
-        .populate("deviceId", "name code type")
-        .populate("createdBy", "firstName lastName")
-        .sort({ createdAt: -1 })
+export const getMaintenances = async (page = 1, limit = 20) => {
+    const skip = (page - 1) * limit
+
+    const [maintenances, total] = await Promise.all([
+        Maintenance.find()
+            .populate("deviceId", "name code type")
+            .populate("createdBy", "firstName lastName")
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit),
+
+        Maintenance.countDocuments()
+    ])
+
+    return {
+        maintenances,
+        pagination: {
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit)
+        }
+    }
 }
 
 export const createMaintenance = async (data, userId) => {

@@ -2,11 +2,29 @@ import Incident from "@/models/incident.model.js"
 import Intersection from "@/models/intersection.model.js"
 import eventBus from "@/events/eventBus.js"
 
-export const getIncidents = async () => {
-    return Incident.find()
-        .populate("intersectionId", "name code")
-        .populate("createdBy", "firstName lastName")
-        .sort({ createdAt: -1 })
+export const getIncidents = async (page = 1, limit = 20) => {
+    const skip = (page - 1) * limit
+
+    const [incidents, total] = await Promise.all([
+        Incident.find()
+            .populate("intersectionId", "name code")
+            .populate("createdBy", "firstName lastName")
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit),
+
+        Incident.countDocuments()
+    ])
+
+    return {
+        incidents,
+        pagination: {
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit)
+        }
+    }
 }
 
 export const createIncident = async (data, userId) => {

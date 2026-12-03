@@ -1,9 +1,11 @@
 import { getUsers, createUser } from "@/services/user.service.js"
 
 export const index = async (req, res) => {
-    const users = await getUsers()
+    const page = req.query.page ?? 1
+    const limit = Math.min(Number(req.query.limit ?? 20), 100)
+    const users = await getUsers(page, limit)
 
-    return res.json({ users })
+    return res.json(users)
 }
 
 export const create = async (req, res) => {

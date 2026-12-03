@@ -2,9 +2,11 @@ import mongoose from "mongoose"
 import { getAlarms, updateAlarmStatus } from "@/services/alarm.service.js"
 
 export const index = async (req, res) => {
-    const alarms = await getAlarms()
+    const page = req.query.page ?? 1
+    const limit = Math.min(Number(req.query.limit ?? 20), 100)
+    const result = await getAlarms(page, limit)
 
-    return res.json({ alarms })
+    return res.json(result)
 }
 
 export const updateStatus = async (req, res) => {

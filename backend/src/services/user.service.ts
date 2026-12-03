@@ -1,8 +1,27 @@
 import User from "@/models/user.model.js"
 import bcrypt from "bcrypt"
 
-export const getUsers = async () => {
-    return User.find().sort({ createdAt: -1 })
+export const getUsers = async (page = 1, limit = 20) => {
+    const skip = (page - 1) * limit
+
+    const [users, total] = await Promise.all([
+        User.find()
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit),
+
+        User.countDocuments()
+    ])
+
+    return {
+        users,
+        pagination: {
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit)
+        }
+    }
 }
 
 export const createUser = async (data) => {

@@ -1,6 +1,30 @@
 import Device from "@/models/device.model.js"
 import Intersection from "@/models/intersection.model.js"
 
+export const getPaginatedDevices = async (page = 1, limit = 20) => {
+    const skip = (page - 1) * limit
+
+    const [devices, total] = await Promise.all([
+        Device.find()
+            .populate("intersectionId", "name code")
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit),
+
+        Device.countDocuments()
+    ])
+
+    return {
+        devices,
+        pagination: {
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit)
+        }
+    }
+}
+
 export const getDevices = async (filters = {}) => {
     return Device.find(filters)
         .populate("intersectionId", "name code")

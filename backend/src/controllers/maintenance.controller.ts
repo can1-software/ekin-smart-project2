@@ -4,9 +4,11 @@ import {
 } from "@/services/maintenance.service.js"
 
 export const index = async (req, res) => {
-    const maintenances = await getMaintenances()
+    const page = req.query.page ?? 1
+    const limit = Math.min(Number(req.query.limit ?? 20), 100)
+    const result = await getMaintenances(page, limit)
 
-    return res.json({ maintenances })
+    return res.json(result)
 }
 
 export const create = async (req, res) => {

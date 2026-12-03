@@ -1,9 +1,11 @@
-import { getDevices, createDevice } from "@/services/device.service.js"
+import { getPaginatedDevices, createDevice } from "@/services/device.service.js"
 
 export const index = async (req, res) => {
-    const devices = await getDevices()
+    const page = req.query.page ?? 1
+    const limit = Math.min(Number(req.query.limit ?? 20), 100)
+    const result = await getPaginatedDevices(page, limit)
 
-    return res.json({ devices })
+    return res.json(result)
 }
 
 export const create = async (req, res) => {

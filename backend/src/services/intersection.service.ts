@@ -1,7 +1,26 @@
 import Intersection from "@/models/intersection.model.js"
 
-export const getIntersections = async () => {
-    return Intersection.find().sort({ createdAt: -1 })
+export const getIntersections = async (page = 1, limit = 20) => {
+    const skip = (page - 1) * limit
+
+    const [intersections, total] = await Promise.all([
+        Intersection.find()
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit),
+
+        Intersection.countDocuments()
+    ])
+
+    return {
+        intersections,
+        pagination: {
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit)
+        }
+    }
 }
 
 export const createIntersection = async (data) => {

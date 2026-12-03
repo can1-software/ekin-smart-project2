@@ -1,9 +1,11 @@
 import { getIncidents, createIncident } from "@/services/incident.service.js"
 
 export const index = async (req, res) => {
-    const incidents = await getIncidents()
+    const page = req.query.page ?? 1
+    const limit = Math.min(Number(req.query.limit ?? 20), 100)
+    const result = await getIncidents(page, limit)
 
-    return res.json({ incidents })
+    return res.json(result)
 }
 
 export const create = async (req, res) => {

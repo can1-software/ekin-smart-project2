@@ -1,5 +1,4 @@
 import mongoose from "mongoose"
-import mongoosePaginate from "mongoose-paginate-v2"
 
 const userSchema = new mongoose.Schema({
     firstName: {
@@ -42,7 +41,5 @@ const userSchema = new mongoose.Schema({
 })
 
 userSchema.index({ createdAt: -1 })
-
-userSchema.plugin(mongoosePaginate)
 
 export default mongoose.model("User", userSchema)

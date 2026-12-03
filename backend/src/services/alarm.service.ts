@@ -3,11 +3,29 @@ import Intersection from "@/models/intersection.model.js"
 import Device from "@/models/device.model.js"
 import eventBus from "@/events/eventBus.js"
 
-export const getAlarms = async () => {
-    return Alarm.find()
-        .populate("deviceId", "name code")
-        .populate("intersectionId", "name code")
-        .sort({ createdAt: -1 })
+export const getAlarms = async (page = 1, limit = 20) => {
+    const skip = (page - 1) * limit
+
+    const [alarms, total] = await Promise.all([
+        Alarm.find()
+            .populate("deviceId", "name code")
+            .populate("intersectionId", "name code")
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit),
+
+        Alarm.countDocuments()
+    ])
+
+    return {
+        alarms,
+        pagination: {
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit)
+        }
+    }
 }
 
 export const updateAlarmStatus = async (id, status) => {

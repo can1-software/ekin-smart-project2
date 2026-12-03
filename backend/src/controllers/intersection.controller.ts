@@ -4,9 +4,11 @@ import {
 } from "@/services/intersection.service.js"
 
 export const index = async (req, res) => {
-    const intersections = await getIntersections()
+    const page = req.query.page ?? 1
+    const limit = Math.min(Number(req.query.limit ?? 20), 100)
+    const result = await getIntersections(page, limit)
 
-    return res.json({ intersections })
+    return res.json(result)
 }
 
 export const create = async (req, res) => {
