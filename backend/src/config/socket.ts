@@ -37,6 +37,7 @@ export const initSocket = (server) => {
             }
 
             socket.data.userId = user._id
+            socket.data.expiresAt = payload.exp * 1000
 
             next()
         } catch {
@@ -46,8 +47,13 @@ export const initSocket = (server) => {
 
     io.on("connection", socket => {
         console.log("Socket connected:", socket.id)
-
+    
+        const timeout = setTimeout(() => {
+            socket.disconnect(true)
+        }, Math.max(0, socket.data.expiresAt - Date.now()))
+    
         socket.on("disconnect", () => {
+            clearTimeout(timeout)
             console.log("Socket disconnected:", socket.id)
         })
     })
