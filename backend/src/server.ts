@@ -14,6 +14,7 @@ import { errorHandler } from "@/middlewares/error.middleware.js"
 import { checkOfflineDevices } from "@/services/alarm.service.js"
 import incidentRoutes from "@/routes/incident.routes.js"
 import maintenanceRoutes from "@/routes/maintenance.routes.js"
+import healthRoutes from "@/routes/health.routes.js"
 import { createServer } from "node:http"
 import { initSocket } from "@/config/socket.js"
 import { startTrafficSimulator } from "@/simulators/traffic.simulator.js"
@@ -29,6 +30,7 @@ app.use(helmet())
 app.use(cors({
     origin: process.env.FRONTEND_URL
 }))
+app.use("/api/health", healthRoutes)
 app.use("/api", apiLimiter)
 app.use(express.json({
     limit: "100kb"
